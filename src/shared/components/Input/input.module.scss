@@ -1,0 +1,36 @@
+@import "@/shared/styles/utilities";
+
+.input {
+  @include VStack;
+  gap: spacing(1);
+
+  &__error {
+    color: $error;
+  }
+
+  &__label {
+    font-size: font-size(sm);
+    color: $foreground;
+    font-weight: 600;
+  }
+
+  &__input {
+    width: 100%;
+    padding: spacing(1);
+    border-radius: $border-radius;
+    border: 1px solid $foreground;
+    outline: none;
+    background-color: $background;
+    color: $foreground;
+    &:focus {
+      border-color: $foreground-focus;
+    }
+
+    &__invalid {
+      border-color: $error;
+      &:focus {
+        border-color: $error;
+      }
+    }
+  }
+}
